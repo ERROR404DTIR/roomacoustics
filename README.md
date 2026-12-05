@@ -1,19 +1,14 @@
 # RoomAcoustics
 
-A small offline calculator for estimating room reverberation time from room dimensions and surface absorption coefficients. It uses the Sabine approximation and makes its assumptions visible.
+An offline calculator for estimating room reverberation time from room dimensions and surface absorption coefficients, using the Sabine approximation.
 
-![Acoustic decay illustration](assets/decay.svg)
+![Reverberation decay](assets/activity.svg)
 
 ## Model
-The Sabine estimate is:
-
-`RT60 = 0.161 × V / A`
-
-where `V` is room volume in cubic metres and `A` is the total equivalent absorption area in square metres sabin.
+`RT60 = 0.161 × V / A`, where V is room volume in cubic metres and A is equivalent absorption area in square metres sabin.
 
 ## Input
-Create `room.json`:
-
+Save as `room.json`:
 ```json
 {
   "length": 5,
@@ -26,20 +21,18 @@ Create `room.json`:
   ]
 }
 ```
-
-Each surface entry represents an area and an absorption coefficient between 0 and 1. You can split a room into as many surface entries as needed.
+Each surface entry supplies area and a coefficient from 0 to 1. Split surfaces into separate entries when their materials differ.
 
 ## Run
-Requires Python 3.9+. No packages or network access.
-
+Python 3.9+, no packages required:
 ```bash
 python3 main.py room.json
 python3 main.py room.json --json
 python3 main.py --self-test
-``
+```
 
 ## Limitations
-This is a simplified broadband estimate, not a room-acoustics simulation. Absorption changes with frequency; the Sabine model also assumes a sufficiently diffuse sound field. Use measured, frequency-specific data for serious acoustic design.
+This is a simplified broadband estimate, not a room-acoustics simulation. Absorption changes with frequency and the Sabine model assumes a sufficiently diffuse sound field. Use measured frequency-specific data for detailed design.
 
 ## License
 MIT. See [LICENSE](LICENSE).
